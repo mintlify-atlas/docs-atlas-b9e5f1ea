@@ -1,0 +1,91 @@
+---
+title: 'Android developer tools'
+description: 'Open-source tools for APK analysis, editing, reverse engineering, system control, and debloating Android devices.'
+keywords: ['APK', 'tools', 'reverse engineering', 'Shizuku', 'debloater', 'apktool', 'APKLab']
+---
+
+A collection of open-source tools for working with Android packages and device internals, organised by use case.
+
+## APK analysis
+
+Tools for inspecting and extracting information from APK files.
+
+<Columns cols={2}>
+  <Card
+    title="ACVTool"
+    icon="search"
+    href="https://github.com/pilgun/acvtool"
+  >
+    A tool for instrumenting and measuring Android app code coverage. Useful for testing and auditing APK behaviour without source code.
+  </Card>
+  <Card
+    title="APK2Url"
+    icon="link"
+    href="https://github.com/n0mi1k/apk2url"
+  >
+    Extracts IP addresses and URLs from APK files. Useful for static analysis and identifying endpoints an app communicates with.
+  </Card>
+</Columns>
+
+## APK editing and reverse engineering
+
+Tools for decompiling, modifying, and repackaging APK files.
+
+<Columns cols={2}>
+  <Card
+    title="Apktool"
+    icon="wrench"
+    href="https://github.com/iBotPeaches/Apktool"
+  >
+    The standard tool for reverse engineering Android APK files. Decodes resources and smali code to a near-original form, and rebuilds APKs after modification.
+  </Card>
+  <Card
+    title="APK Editor Studio"
+    icon="code"
+    href="https://github.com/kefir500/apk-editor-studio"
+  >
+    A cross-platform GUI application for editing APK files. Supports resource editing, icon replacement, signing, and installation — built on top of Apktool.
+  </Card>
+  <Card
+    title="APKLab"
+    icon="flask"
+    href="https://github.com/APKLab/APKLab"
+  >
+    A Visual Studio Code extension integrating Apktool, Jadx, uber-apk-signer, and other tools for a complete APK reverse engineering workflow inside the editor.
+  </Card>
+  <Card
+    title="APKToolGUI"
+    icon="layout"
+    href="https://github.com/AndnixSH/APKToolGUI"
+  >
+    A Windows GUI frontend for Apktool that simplifies decompiling, recompiling, signing, and zipaligning APKs without using the command line.
+  </Card>
+</Columns>
+
+## System control
+
+Tools for interacting with Android system APIs without requiring full root access.
+
+<Columns cols={2}>
+  <Card
+    title="Shizuku"
+    icon="terminal"
+    href="https://github.com/RikkaApps/Shizuku"
+  >
+    Allows apps to use system APIs directly with elevated privileges via ADB or root. Acts as a privilege broker so other apps can perform system-level operations without each needing its own root access. Requires ADB setup once on first launch; no persistent root needed.
+  </Card>
+</Columns>
+
+## Debloating
+
+Tools for removing pre-installed and carrier/manufacturer bloatware from Android devices.
+
+<Columns cols={2}>
+  <Card
+    title="Universal Android Debloater GUI"
+    icon="trash"
+    href="https://github.com/Universal-Debloater-Alliance/universal-android-debloater"
+  >
+    A cross-platform GUI tool for removing bloatware from Android devices over ADB. Includes a curated package list with safety ratings so you know what is safe to remove. Works without root — only ADB is required.
+  </Card>
+</Columns>

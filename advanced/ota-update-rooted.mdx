@@ -1,0 +1,173 @@
+---
+title: 'OTA update on a rooted device'
+description: 'How to install OTA updates on a rooted Android device using TWRP and Magisk without losing data.'
+keywords: ['OTA', 'rooted', 'TWRP', 'Magisk', 'update', 'fastboot', 'adb']
+---
+
+Installing OTA updates often fails when a device has been rooted. It is still possible to apply OTA updates without losing any data. This guide explains how, using TWRP and Magisk.
+
+<Warning>
+  Before you start, **back up everything that is important**. Proceed at your own risk.
+</Warning>
+
+## Prerequisites
+
+<Note>
+  You need all of the following before starting:
+
+  1. The update file for the version **currently running** on the device — *not* the version you want to install. For example, if you are on v1.2.3 and want to update to v1.2.4, you need the v1.2.3 file.
+  2. [TWRP](https://twrp.me/) for your specific device.
+  3. [Magisk](https://github.com/topjohnwu/Magisk) ZIP copied to your device.
+  4. ADB and Fastboot installed on your computer, with Developer Mode and USB Debugging enabled on the device.
+
+  Check the checksums of all downloaded files before proceeding.
+</Note>
+
+The approach is: reset the relevant system partitions to stock using the current-version files, install the OTA, then re-flash TWRP and Magisk.
+
+## Short version
+
+<Steps>
+  <Step title="Download the current version update file">
+    Download the OTA package for the version already installed on your device.
+  </Step>
+  <Step title="Enable USB debugging">
+    Enable Developer Options and turn on USB Debugging in Settings.
+  </Step>
+  <Step title="Boot to bootloader">
+    Connect the device to your computer via USB and reboot to bootloader.
+  </Step>
+  <Step title="Flash recovery, system, and boot images">
+    Flash the stock `recovery.img`, `system.img`, and `boot.img` from the current-version package.
+  </Step>
+  <Step title="Reboot">
+    Reboot the device into the system.
+  </Step>
+  <Step title="Install the OTA">
+    Apply the OTA update through the system update mechanism as normal. The device will reboot automatically.
+  </Step>
+  <Step title="Flash TWRP">
+    After the OTA completes, flash TWRP back onto the recovery partition.
+  </Step>
+  <Step title="Boot to recovery">
+    Reboot into TWRP recovery.
+  </Step>
+  <Step title="Install Magisk">
+    From the TWRP menu, install the Magisk ZIP.
+  </Step>
+  <Step title="Reboot">
+    Reboot into the system and verify everything is working.
+  </Step>
+</Steps>
+
+## Long version
+
+Check your backups and confirm all prerequisites are in place before starting.
+
+<Steps>
+  <Step title="Preparation">
+    **Copy Magisk to your device**
+
+    Copy (or download) the Magisk ZIP to your device. It can be on internal storage or an SD card — place it somewhere you can find it again later. This step can also be done at any point before Step 9.
+
+    **Extract stock files for the current running version**
+
+    Download the OTA package for the version currently installed on your device — *not* the version you want to upgrade to. Unpack the file and locate:
+
+    - `recovery.img`
+    - `system.img`
+    - `boot.img`
+
+    **Enable USB debugging**
+
+    Connect the device to your computer via USB and enable USB Debugging on the device.
+  </Step>
+  <Step title="Flash system images">
+    Open a terminal and run the following commands to flash the necessary partitions back to their stock state. Do not include the `>` prefix when typing commands.
+
+    ```sh
+    # Check if device is recognized
+    adb devices
+
+    # Boot into bootloader
+    adb reboot bootloader
+
+    # Check device again in bootloader
+    fastboot devices
+
+    # Flash recovery image
+    fastboot flash recovery recovery.img
+
+    # Flash system image
+    fastboot flash system system.img
+
+    # Flash boot image
+    fastboot flash boot boot.img
+
+    # Reboot device
+    fastboot reboot
+    ```
+  </Step>
+  <Step title="Install the OTA">
+    Install the OTA update through the system update interface as you normally would. The update will trigger an automatic reboot. Once complete, confirm the installed version is correct and the system is up to date.
+  </Step>
+  <Step title="Install TWRP">
+    Flash TWRP using ADB and Fastboot. The TWRP image typically has a device-specific filename (e.g. `twrp-3.7.0-0-device.img`). The commands below use `TWRP.img` as a placeholder.
+
+    ```sh
+    # Check if device is recognized
+    adb devices
+
+    # Boot into bootloader
+    adb reboot bootloader
+
+    # Check device again in bootloader
+    fastboot devices
+
+    # Flash TWRP
+    fastboot flash recovery TWRP.img
+
+    # Reboot device
+    fastboot reboot
+    ```
+
+    When the device restarts from the last command, use the Volume keys to navigate the boot menu and select **Recovery**. TWRP will load.
+  </Step>
+  <Step title="Install Magisk">
+    From the TWRP main menu, tap **Install** and select the Magisk ZIP file you copied to your device earlier. Swipe to confirm the flash.
+
+    <Note>
+      This is also a good opportunity to clear the Dalvik cache from the TWRP Wipe menu, though this is entirely optional.
+    </Note>
+
+    Reboot the device after the installation completes.
+  </Step>
+  <Step title="Verify and clean up">
+    Once back in the system, confirm that:
+
+    - The device is running the updated version.
+    - Root access is active (open the Magisk app to check).
+    - All apps and data are intact.
+
+    Finally, disable USB Debugging in Developer Options if you no longer need it.
+  </Step>
+</Steps>
+
+## Further information
+
+<Columns cols={2}>
+  <Card
+    title="Magisk OTA upgrade guide"
+    icon="book-open"
+    href="https://topjohnwu.github.io/Magisk/ota.html"
+  >
+    Official Magisk documentation covering OTA upgrade procedures.
+  </Card>
+  <Card
+    title="Manual OTA for rooted devices (gist)"
+    icon="file-code"
+    href="https://gist.github.com/eyecatchup/ec0a852428c19705380e"
+  >
+    Community guide covering a manual OTA approach for rooted hammerhead devices.
+  </Card>
+</Columns>

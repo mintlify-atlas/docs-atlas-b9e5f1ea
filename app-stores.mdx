@@ -1,0 +1,168 @@
+---
+title: "App stores"
+description: "Install apps without Google Play. Covers F-Droid, Aurora Store, Accrescent, Obtainium, and more."
+---
+
+Google Play is the default way to install Android apps, but it requires a Google account, tracks your installs, and gives Google the ability to restrict what you can run on your own device. These alternatives let you install apps — including every app in this directory — without any of that.
+
+<Note>
+  You need to enable **Install unknown apps** in your Android settings before you can sideload any app store. The exact location varies by device: check **Settings → Apps → Special app access** or **Settings → Security**.
+</Note>
+
+## Choosing an app store
+
+<Tabs>
+  <Tab title="For most users">
+    Install **F-Droid** or a modern F-Droid client like **Neo-Store** or **Droid-ify**. These give you access to thousands of FOSS apps with automatic updates and no account required.
+  </Tab>
+  <Tab title="For Google Play apps">
+    Use **Aurora Store** to install apps from Google Play without a Google account. Note that Play Store apps may not be FOSS — Aurora is a mirror, not a curated directory.
+  </Tab>
+  <Tab title="For latest releases">
+    Use **Obtainium** to install apps directly from their GitHub, GitLab, or Codeberg releases. Useful for apps that don't publish to F-Droid or where you want the newest version immediately.
+  </Tab>
+  <Tab title="For security-conscious users">
+    **Accrescent** is a modern, security-focused app store with strong update guarantees and a more restricted publishing model than F-Droid.
+  </Tab>
+</Tabs>
+
+---
+
+## F-Droid
+
+[F-Droid](https://f-droid.org) is the primary open-source app store for Android. It hosts only FOSS apps, builds them from source to verify they match the published code, and flags any anti-features (ads, tracking, proprietary dependencies) so you can make informed choices.
+
+**No account required.** No Google Play Services dependency. Repositories are signed and verified.
+
+<Steps>
+  <Step title="Download the F-Droid APK">
+    Go to [f-droid.org](https://f-droid.org) on your Android device and download the APK directly. F-Droid is not available on Google Play.
+  </Step>
+  <Step title="Enable installation from unknown sources">
+    Android will prompt you to allow your browser to install apps. Grant this permission for the installation to proceed. You can revoke it afterward.
+  </Step>
+  <Step title="Install F-Droid">
+    Open the downloaded APK and follow the prompts. F-Droid will install as a normal app.
+  </Step>
+  <Step title="Update the repository index">
+    Open F-Droid and pull down to refresh. It will download the latest index of available apps.
+  </Step>
+  <Step title="Browse and install apps">
+    Search for any app by name, or browse by category. Tap an app and then **Install** to download and install it.
+  </Step>
+</Steps>
+
+### F-Droid clients
+
+The official F-Droid app works well, but several third-party clients offer a more modern interface or additional features while using the same F-Droid repositories.
+
+<Columns cols={2}>
+  <Card title="Neo-Store" icon="store" href="https://f-droid.org/packages/com.machiav3lli.fdroid">
+    A modern Material You F-Droid client with a clean interface, faster search, and support for multiple repositories. Available on F-Droid and IzzyOnDroid. Best all-around F-Droid client for most users.
+  </Card>
+  <Card title="Droid-ify" icon="mobile-screen-button" href="https://f-droid.org/packages/com.looker.droidify">
+    Another well-regarded Material Design F-Droid client. Focuses on speed and a clean browsing experience. Available on F-Droid and IzzyOnDroid.
+  </Card>
+  <Card title="F-Droid Classic" icon="list" href="https://f-droid.org/packages/eu.bubu1.fdroidclassic">
+    A fork of the official F-Droid client that preserves the original UI while adding some fixes and improvements. Good choice if you prefer the traditional layout. Available on F-Droid.
+  </Card>
+  <Card title="Flicky" icon="bolt" href="https://f-droid.org/packages/app.flicky">
+    A lightweight F-Droid client with a focus on simplicity. Available on F-Droid and IzzyOnDroid.
+  </Card>
+  <Card title="Florid" icon="leaf" href="https://apt.izzysoft.de/packages/com.nahnah.florid">
+    An F-Droid client with a distinct visual style. Available on IzzyOnDroid.
+  </Card>
+  <Card title="G-Droid" icon="grid" href="https://f-droid.org/packages/org.gdroid.gdroid">
+    An alternative F-Droid client with a different browsing experience. Available on F-Droid.
+  </Card>
+</Columns>
+
+---
+
+## IzzyOnDroid
+
+[IzzyOnDroid](https://apt.izzysoft.de/fdroid/) is an F-Droid-compatible repository maintained by a single trusted contributor (Izzy). It hosts apps that are in the process of being submitted to the main F-Droid repository, or apps that don't meet F-Droid's build requirements but are otherwise clean FOSS.
+
+You don't install IzzyOnDroid as a standalone app — you add it as a repository inside your F-Droid client.
+
+<Card title="IzzyOnDroid" icon="database" href="https://f-droid.org/packages/in.sunilpaulmathew.izzyondroid">
+  There is also a standalone IzzyOnDroid client app available on both F-Droid and IzzyOnDroid itself for users who want a dedicated interface for the IzzyOnDroid repository.
+</Card>
+
+<Tip>
+  Many apps in this directory link to both F-Droid and IzzyOnDroid. The F-Droid version is always listed first and is preferred — use IzzyOnDroid only when the app isn't yet available on main F-Droid.
+</Tip>
+
+---
+
+## Aurora Store
+
+<Card title="Aurora Store" icon="google-play" href="https://f-droid.org/packages/com.aurora.store">
+  Aurora Store is an open-source Google Play client. It lets you browse and download apps from Google Play without a Google account, using anonymous sessions. Available on F-Droid.
+</Card>
+
+Aurora Store is useful for apps that are not available on F-Droid — proprietary apps, banking apps, games, and others. It mirrors the Play Store catalog and does not require you to sign in.
+
+<Warning>
+  Apps installed through Aurora Store come from Google Play. They are not verified to be FOSS and may contain trackers, ads, or proprietary code. Aurora Store is a convenience tool, not a privacy guarantee. Use F-Droid for apps where you care about freedom and privacy.
+</Warning>
+
+**Best for:** Installing Play Store apps without a Google account, or as a fallback when an app isn't on F-Droid.
+
+---
+
+## Accrescent
+
+<Card title="Accrescent" icon="shield-check" href="https://github.com/accrescent/accrescent">
+  Accrescent is a security-focused app store for Android. It emphasizes strong cryptographic update guarantees, a minimal attack surface, and a restricted publisher model. Available via its own installer from the Accrescent website.
+</Card>
+
+Accrescent is not installed through F-Droid. You download the Accrescent installer directly from [accrescent.app](https://accrescent.app), then use it to install apps from the Accrescent catalog.
+
+**Best for:** Users who prioritize security properties like tamper-evident updates and a smaller trusted codebase.
+
+---
+
+## Obtainium
+
+<Card title="Obtainium" icon="arrow-down-to-bracket" href="https://f-droid.org/packages/dev.imranr.obtainium.fdroid">
+  Obtainium installs and updates apps directly from their source — GitHub releases, GitLab, Codeberg, F-Droid, and more. No intermediary app store is required. Available on F-Droid and IzzyOnDroid.
+</Card>
+
+Obtainium works by pointing it at an app's release page. It fetches the APK directly from the project and handles updates automatically when new releases are published.
+
+**Best for:** Power users who want the latest release of an app immediately, without waiting for F-Droid to process it. Also useful for apps not listed on any app store.
+
+---
+
+## GitHub Store
+
+<Card title="GitHub Store" icon="github" href="https://f-droid.org/packages/zed.rainxch.githubstore">
+  GitHub Store lets you browse and install Android apps published as GitHub Releases. Available on F-Droid.
+</Card>
+
+**Best for:** Discovering and installing apps that publish releases on GitHub but are not yet on F-Droid.
+
+---
+
+## Zap.Store
+
+<Card title="Zap.Store" icon="zap" href="https://github.com/zapstore/zapstore">
+  Zap.Store is a decentralized app store built on the Nostr protocol. Apps are signed by their developers and distributed through the Nostr network. Available from the project's GitHub releases.
+</Card>
+
+**Best for:** Users interested in decentralized app distribution and the Nostr ecosystem.
+
+---
+
+## Summary
+
+| Store | Requires account | App source | Best for |
+|---|---|---|---|
+| F-Droid | No | FOSS apps, built from source | Primary FOSS app store |
+| IzzyOnDroid | No | FOSS apps, direct APKs | Apps not yet on F-Droid |
+| Aurora Store | No (anonymous) | Google Play mirror | Play Store apps without Google |
+| Accrescent | No | Curated, security-verified | Security-focused users |
+| Obtainium | No | Direct from source repos | Latest releases, unlisted apps |
+| GitHub Store | No | GitHub Releases | GitHub-hosted apps |
+| Zap.Store | No | Decentralized (Nostr) | Decentralized distribution |

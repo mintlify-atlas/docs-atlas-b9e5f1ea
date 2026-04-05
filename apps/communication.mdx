@@ -1,0 +1,161 @@
+---
+title: 'Communication'
+description: 'Free and open-source Android apps for messaging, community clients, SMS, calling, and contacts — prioritizing freedom and privacy.'
+keywords: ['android', 'foss', 'messaging', 'xmpp', 'matrix', 'signal', 'sms', 'dialer', 'contacts', 'privacy']
+---
+
+A curated list of free and open-source Android apps for all forms of communication. All apps are sourced from the [android-foss](https://github.com/offa/android-foss) project.
+
+<Note>
+  Apps marked with F-Droid and IzzyOnDroid links can be installed without Google Play. For the strongest privacy guarantees, prefer apps using end-to-end encryption with open, audited protocols such as Signal Protocol, Matrix, or XMPP.
+</Note>
+
+## Top picks
+
+<CardGroup cols={3}>
+  <Card title="Signal-Foss" icon="lock" href="https://github.com/tw-hx/Signal-Android">
+    Reproducible build of Signal for Android using the Signal Protocol. No proprietary dependencies.
+  </Card>
+  <Card title="SimpleX Chat" icon="shield" href="https://github.com/simplex-chat/simplex-chat">
+    No user identifiers of any kind. Decentralized, end-to-end encrypted messaging.
+  </Card>
+  <Card title="Briar" icon="network-wired" href="https://code.briarproject.org/briar/briar">
+    Peer-to-peer encrypted messaging that works over Tor, Wi-Fi, or Bluetooth — even without internet.
+  </Card>
+  <Card title="Element X" icon="matrix-org" href="https://github.com/vector-im/element-x-android">
+    Modern Matrix client with end-to-end encryption. Supports bridges to other networks.
+  </Card>
+  <Card title="Conversations" icon="comments" href="https://codeberg.org/iNPUTmice/Conversations">
+    XMPP client with OMEMO end-to-end encryption. Battle-tested and standards-compliant.
+  </Card>
+  <Card title="Molly" icon="user-shield" href="https://github.com/mollyim/mollyim-android">
+    Hardened Signal fork with additional security features including database encryption at rest.
+  </Card>
+</CardGroup>
+
+---
+
+<AccordionGroup>
+
+  <Accordion title="Messaging" icon="message" defaultOpen={true}>
+
+    Apps for direct and group messaging using a variety of protocols. Many use end-to-end encryption by default.
+
+    | App | Protocol | F-Droid | IzzyOnDroid | Description |
+    |-----|----------|---------|-------------|-------------|
+    | [ArcaneChat](https://github.com/ArcaneChat/android) | Delta Chat / Email | [F-Droid](https://f-droid.org/packages/chat.delta.lite) | — | Secure chat over email using the Delta Chat protocol. |
+    | [blabber.im](https://codeberg.org/kriztan/blabber.im) | XMPP | [F-Droid](https://f-droid.org/packages/de.pixart.messenger) | — | XMPP client with OMEMO encryption, based on Conversations. |
+    | [Briar](https://code.briarproject.org/briar/briar) | P2P / Tor | [F-Droid](https://f-droid.org/packages/org.briarproject.briar.android) | — | Peer-to-peer encrypted messaging over Tor, Wi-Fi, or Bluetooth. |
+    | [Conversations](https://codeberg.org/iNPUTmice/Conversations) | XMPP | [F-Droid](https://f-droid.org/packages/eu.siacs.conversations) | — | Standards-compliant XMPP client with OMEMO end-to-end encryption. |
+    | &nbsp;&nbsp;&nbsp;↳ [another.im](https://dev.narayana.im/narayana/anotherim) | XMPP | [F-Droid](https://f-droid.org/packages/im.narayana.another) | — | Fork of Conversations with additional features. |
+    | &nbsp;&nbsp;&nbsp;↳ [Cheogram](https://git.singpolyma.net/cheogram-android) | XMPP | [F-Droid](https://f-droid.org/packages/com.cheogram.android) | — | Conversations fork focusing on PSTN gateway and Cheogram features. |
+    | &nbsp;&nbsp;&nbsp;↳ [monocles chat](https://codeberg.org/monocles/monocles_chat) | XMPP | [F-Droid](https://f-droid.org/packages/de.monocles.chat) | — | Conversations fork with privacy-focused monocles branding. |
+    | [Element X](https://github.com/vector-im/element-x-android) | Matrix | [F-Droid](https://f-droid.org/packages/io.element.android.x) | — | Next-generation Matrix client with end-to-end encryption built on Rust SDK. |
+    | &nbsp;&nbsp;&nbsp;↳ [SchildiChat Next](https://github.com/SchildiChat/schildichat-android-next) | Matrix | [F-Droid](https://f-droid.org/packages/chat.schildi.android) | — | Element X fork with a more traditional Matrix chat interface. |
+    | [FluffyChat](https://github.com/krille-chan/fluffychat) | Matrix | [F-Droid](https://f-droid.org/packages/chat.fluffy.fluffychat) | — | Simple, cute Matrix client with end-to-end encryption. |
+    | [Jami](https://git.jami.net/savoirfairelinux/jami-client-android) | Distributed / SIP | [F-Droid](https://f-droid.org/packages/cx.ring) | — | Distributed, serverless communication platform for voice, video, and messaging. |
+    | [Jitsi Meet](https://github.com/jitsi/jitsi-meet) | WebRTC | [F-Droid](https://f-droid.org/packages/org.jitsi.meet) | — | Open-source video conferencing and group calls. |
+    | [Launch Chat](https://github.com/vinaygopinath/launch-chat) | WhatsApp / Telegram | [F-Droid](https://f-droid.org/packages/org.vinaygopinath.launchchat) | — | Start chats without saving contacts in WhatsApp or Telegram. |
+    | [Manyverse](https://gitlab.com/staltz/manyverse) | SSB (Scuttlebutt) | [F-Droid](https://f-droid.org/packages/se.manyver) | — | Off-grid social network using the Secure Scuttlebutt protocol. |
+    | [Mastodon](https://github.com/mastodon/mastodon-android) | ActivityPub | [F-Droid](https://f-droid.org/packages/org.joinmastodon.android) | [IzzyOnDroid](https://apt.izzysoft.de/packages/org.joinmastodon.android) | Official Mastodon Android app for the federated social network. |
+    | &nbsp;&nbsp;&nbsp;↳ [Megalodon](https://github.com/sk22/megalodon) | ActivityPub | — | — | Mastodon fork with additional features and UI improvements. |
+    | &nbsp;&nbsp;&nbsp;↳ [Moshidon](https://github.com/LucasGGamerM/moshidon) | ActivityPub | [F-Droid](https://f-droid.org/packages/org.joinmastodon.android.moshinda) | [IzzyOnDroid](https://apt.izzysoft.de/packages/org.joinmastodon.android.moshinda) | Mastodon fork with more customization options. |
+    | [Meshenger](https://github.com/meshenger-app/meshenger-android) | P2P / LAN | [F-Droid](https://f-droid.org/packages/d.d.meshenger) | — | Local network voice and video calling without servers or internet. |
+    | [Molly](https://github.com/mollyim/mollyim-android) | Signal Protocol | — | — | Hardened Signal fork with passphrase-encrypted database and RAM wipe. |
+    | [Mumla](https://gitlab.com/quite/mumla) | Mumble | [F-Droid](https://f-droid.org/packages/se.lublin.mumla) | — | Voice chat client for Mumble servers. |
+    | [SchildiChat](https://github.com/SchildiChat/SchildiChat-android) | Matrix | [F-Droid](https://f-droid.org/packages/de.spiritcroc.riotx) | — | Matrix client based on Element with a more traditional chat layout. |
+    | [Session F-Droid](https://github.com/oxen-io/session-android) | Session Protocol | [F-Droid](https://f-droid.org/packages/network.loki.messenger.fdroid) | — | Decentralized end-to-end encrypted messenger with no phone number required. |
+    | [Signal-Foss](https://github.com/tw-hx/Signal-Android) | Signal Protocol | — | — | Reproducible FOSS build of Signal with no proprietary Google dependencies. |
+    | [SimpleX Chat](https://github.com/simplex-chat/simplex-chat) | SimpleX Protocol | [F-Droid](https://f-droid.org/packages/chat.simplex.app) | — | End-to-end encrypted messenger with no user identifiers — not even a public key. |
+    | [Telegram-FOSS](https://github.com/Telegram-FOSS-Team/Telegram-FOSS) | MTProto | [F-Droid](https://f-droid.org/packages/org.telegram.messenger) | — | Unofficial FOSS build of Telegram without proprietary Google libraries. |
+    | &nbsp;&nbsp;&nbsp;↳ [Forkgram](https://github.com/Forkgram/TelegramAndroid) | MTProto | [F-Droid](https://f-droid.org/packages/org.forkgram.messenger) | — | Telegram-FOSS fork with additional features. |
+    | &nbsp;&nbsp;&nbsp;↳ [Mercurygram](https://github.com/drizzt/Mercurygram) | MTProto | [F-Droid](https://f-droid.org/packages/it.belloworld.mercurygram) | — | Telegram-FOSS fork focused on minimalism and upstream compatibility. |
+    | &nbsp;&nbsp;&nbsp;↳ [Telegram Monet](https://github.com/mi-g-alex/Telegram-Monet) | MTProto | — | — | Telegram fork with Material You dynamic color theming. |
+    | [Threema Libre](https://github.com/threema-ch/threema-android) | Threema Protocol | [F-Droid](https://f-droid.org/packages/ch.threema.app.libre) | — | End-to-end encrypted messenger with no phone number required (paid app). |
+    | [WiFi Walkie Talkie](https://github.com/js-labs/WalkieTalkie) | LAN / P2P | [F-Droid](https://f-droid.org/packages/org.jsl.wfwt) | — | Push-to-talk voice communication over local Wi-Fi networks. |
+    | [Wire](https://github.com/wireapp/wire-android) | Proteus / MLS | [F-Droid](https://f-droid.org/packages/com.wire) | — | End-to-end encrypted messaging and calling for individuals and teams. |
+
+  </Accordion>
+
+  <Accordion title="Community clients" icon="users">
+
+    Clients for federated social networks, Reddit, GitHub, and other community platforms.
+
+    | App | Platform | F-Droid | IzzyOnDroid | Description |
+    |-----|----------|---------|-------------|-------------|
+    | [Dhaaga (Lite)](https://github.com/suvam0451/dhaaga) | Fediverse / Mastodon | — | [IzzyOnDroid](https://apt.izzysoft.de/packages/io.suvam.dhaaga.lite) | Multi-platform Fediverse client supporting Mastodon, Misskey, and more. |
+    | [Eternity](https://codeberg.org/Bazsalanszky/Eternity) | Lemmy | [F-Droid](https://f-droid.org/packages/eu.toldi.infinityforlemmy) | — | Lemmy client inspired by Infinity for Reddit. |
+    | [Fedilab](https://codeberg.org/tom79/Fedilab) | Fediverse | [F-Droid](https://f-droid.org/packages/fr.gouv.etalab.mastodon) | — | Multi-account Fediverse client for Mastodon, Pleroma, Pixelfed, and more. |
+    | [Fritter](https://github.com/jonjomckay/fritter) | Twitter / X | [F-Droid](https://f-droid.org/packages/com.jonjomckay.fritter) | — | Privacy-friendly Twitter/X client that doesn't require an account. |
+    | [Hacki](https://github.com/Livinglist/Hacki) | Hacker News | [F-Droid](https://f-droid.org/packages/com.jiaqifeng.hacki) | — | Hacker News client with offline reading and story tracking. |
+    | [Husky](https://codeberg.org/husky/husky) | Pleroma / Mastodon | [F-Droid](https://f-droid.org/packages/su.xash.husky) | — | Pleroma and Mastodon client forked from Tusky with emoji reactions support. |
+    | [Infinity for Reddit](https://github.com/Docile-Alligator/Infinity-For-Reddit) | Reddit | [F-Droid](https://f-droid.org/packages/ml.docilealligator.infinityforreddit) | — | Feature-rich Reddit client with a smooth, ad-free experience. |
+    | [Jerboa](https://github.com/dessalines/jerboa) | Lemmy | [F-Droid](https://f-droid.org/packages/com.jerboa) | [IzzyOnDroid](https://apt.izzysoft.de/packages/com.jerboa) | Official Lemmy Android client for the federated Reddit alternative. |
+    | [monocles social](https://codeberg.org/Arne/monocles_social) | Fediverse / Mastodon | [F-Droid](https://f-droid.org/packages/de.monocles.social) | — | Privacy-focused Mastodon client from the monocles ecosystem. |
+    | [OctoDroid](https://github.com/slapperwan/gh4a) | GitHub | [F-Droid](https://f-droid.org/packages/com.gh4a) | — | GitHub client for browsing repositories, issues, and pull requests. |
+    | [Odysee](https://github.com/OdyseeTeam/odysee-android-floss) | LBRY / Odysee | [F-Droid](https://f-droid.org/packages/com.odysee.floss) | — | FOSS client for the Odysee decentralized video platform. |
+    | [PixelDroid](https://gitlab.shinice.net/pixeldroid/PixelDroid) | Pixelfed | [F-Droid](https://f-droid.org/packages/org.pixeldroid.app) | — | Pixelfed client for the federated, privacy-friendly Instagram alternative. |
+    | [RedReader](https://github.com/QuantumBadger/RedReader) | Reddit | [F-Droid](https://f-droid.org/packages/org.quantumbadger.redreader) | — | Lightweight, accessible Reddit client with no ads or tracking. |
+    | [Slide](https://github.com/ccrama/Slide) | Reddit | [F-Droid](https://f-droid.org/packages/me.ccrama.redditslide) | — | Open-source Reddit client with a material design interface. |
+    | [Squawker](https://github.com/j-fbriere/squawker) | Twitter / X | [F-Droid](https://f-droid.org/packages/org.ca.squawker) | — | Anonymous, open-source Twitter/X client based on the Nitter feed. |
+    | [Stealth](https://gitlab.com/cosmosapps/stealth) | Reddit | [F-Droid](https://f-droid.org/packages/com.cosmos.unreddit) | — | Account-free, privacy-oriented Reddit client. |
+    | [Thunder](https://github.com/thunder-app/thunder) | Lemmy | — | [IzzyOnDroid](https://apt.izzysoft.de/packages/com.hjiangsu.thunder) | Open-source Lemmy client with a clean, modern interface. |
+    | [Tusky](https://github.com/tuskyapp/Tusky) | Mastodon | [F-Droid](https://f-droid.org/packages/com.keylesspalace.tusky) | — | One of the most popular open-source Mastodon clients. |
+    | [Twidere X](https://github.com/TwidereProject/TwidereX-Android) | Twitter / Mastodon | [F-Droid](https://f-droid.org/packages/com.twidere.twiderex) | — | Next-generation Twitter and Mastodon client. |
+    | [Voyager](https://github.com/aeharding/voyager) | Lemmy | [F-Droid](https://f-droid.org/packages/app.vger.voyager) | — | Lemmy client with a mobile-first interface inspired by Apollo. |
+
+  </Accordion>
+
+  <Accordion title="SMS" icon="mobile">
+
+    Open-source SMS and MMS apps that replace the default Android messaging app.
+
+    | App | F-Droid | IzzyOnDroid | Description |
+    |-----|---------|-------------|-------------|
+    | [Fossify SMS Messenger](https://github.com/FossifyOrg/Messages) | [F-Droid](https://f-droid.org/packages/org.fossify.messages) | [IzzyOnDroid](https://apt.izzysoft.de/packages/org.fossify.messages) | Simple, privacy-friendly SMS and MMS app from the Fossify suite. |
+    | [Messages](https://github.com/PVOT-OSS/Messages) | [F-Droid](https://f-droid.org/packages/org.prauga.messages) | — | Open-source SMS and MMS app. |
+    | [Quik](https://github.com/octoshrimpy/quik) | [F-Droid](https://f-droid.org/packages/dev.octoshrimpy.quik.fdroid) | — | Fork of QKSMS with continued development and maintenance. |
+
+    <Note>
+      SMS is inherently unencrypted and metadata-exposed. For private communication, prefer an end-to-end encrypted messenger like Signal-Foss or SimpleX Chat.
+    </Note>
+
+  </Accordion>
+
+  <Accordion title="Dialer" icon="phone">
+
+    Open-source dialer apps for placing and receiving calls, replacing the stock Android phone app.
+
+    | App | F-Droid | IzzyOnDroid | Description |
+    |-----|---------|-------------|-------------|
+    | [Amadz](https://github.com/msusman1/Amadz) | [F-Droid](https://f-droid.org/packages/com.talsk.amadz) | — | Clean, minimal open-source dialer app. |
+    | [Fossify Phone](https://github.com/FossifyOrg/Phone) | [F-Droid](https://f-droid.org/packages/org.fossify.phone) | [IzzyOnDroid](https://apt.izzysoft.de/packages/org.fossify.phone) | Privacy-respecting dialer from the Fossify suite with call blocking support. |
+    | [Koler](https://github.com/Chooloo/koler) | [F-Droid](https://f-droid.org/packages/com.chooloo.www.koler) | — | Customizable, no-permissions-abuse dialer with a modern material interface. |
+
+  </Accordion>
+
+  <Accordion title="Call blocker & spam filter" icon="phone-slash">
+
+    Apps that block unwanted calls and filter SMS spam without requiring carrier involvement.
+
+    | App | F-Droid | IzzyOnDroid | Description |
+    |-----|---------|-------------|-------------|
+    | [NoPhoneSpam](https://gitlab.com/bitfireAT/NoPhoneSpam) | [F-Droid](https://f-droid.org/packages/at.bitfire.nophonespam) | — | Block calls from numbers in a blacklist; integrates with the Android call log. |
+    | [Silence](https://github.com/x13a/Silence) | [F-Droid](https://f-droid.org/packages/me.lucky.silence) | — | Silences calls and notifications from unknown contacts or numbers not in your contacts list. |
+    | [SpamBlocker (Call & SMS)](https://github.com/aj3423/SpamBlocker) | [F-Droid](https://f-droid.org/packages/spam.blocker) | — | Blocks spam calls and SMS using customizable rules including regex patterns and call log history. |
+
+  </Accordion>
+
+  <Accordion title="Contacts" icon="address-book">
+
+    Open-source contact manager apps.
+
+    | App | F-Droid | IzzyOnDroid | Description |
+    |-----|---------|-------------|-------------|
+    | [Connect You](https://github.com/you-apps/ConnectYou) | [F-Droid](https://f-droid.org/packages/com.bnyro.contacts) | — | Material You contacts app with birthday reminders and vCard support. |
+    | [Fossify Contacts](https://github.com/FossifyOrg/Contacts) | [F-Droid](https://f-droid.org/packages/org.fossify.contacts) | [IzzyOnDroid](https://apt.izzysoft.de/packages/org.fossify.contacts) | Privacy-friendly contacts manager from the Fossify suite. |
+    | [OpenContacts](https://gitlab.com/sultanahamer/OpenContacts) | [F-Droid](https://f-droid.org/packages/opencontacts.open.com.opencontacts) | — | Minimal contacts app that stores data locally, separate from the system. |
+
+  </Accordion>
+
+</AccordionGroup>

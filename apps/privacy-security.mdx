@@ -1,0 +1,188 @@
+---
+title: 'Privacy & security'
+description: 'FOSS Android apps for VPNs, firewalls, ad blocking, password management, file encryption, sandboxing, and URL cleaning.'
+keywords: ['privacy', 'security', 'vpn', 'firewall', 'ad blocker', 'password manager', 'encryption', 'android', 'foss']
+icon: 'shield'
+---
+
+Android is one of the most widely deployed operating systems on the planet — and one of the most surveilled. Stock Android ships with Google services that phone home continuously, most pre-installed apps collect behavioural data, and the average app requests far more permissions than it needs. The good news is that the FOSS ecosystem provides credible alternatives for every layer of the privacy stack.
+
+This page covers apps from the [android-foss](https://github.com/offa/android-foss) curated list across eight categories: VPN, Firewall, Ad Blocker, Password & Authentication, File Encryption, Privacy & Security utilities, Sandboxing, and URL Manipulation. All apps listed here are free, open-source, and available through F-Droid or IzzyOnDroid unless otherwise noted.
+
+<Warning>
+  **Free and open-source Android is under threat.** Google is moving to restrict sideloading and alternative app stores on Android. If you value the ability to install apps of your own choosing, consider making your voice heard at [Keep Android Open](https://keepandroidopen.org/).
+</Warning>
+
+## Essential picks
+
+<Columns cols={3}>
+  <Card title="NetGuard" icon="shield-halved" href="https://github.com/M66B/NetGuard">
+    No-root firewall. Block network access per app using the VPN API. Simple, well-audited, and highly effective.
+  </Card>
+  <Card title="Aegis" icon="lock" href="https://getaegis.app/">
+    The gold standard TOTP/HOTP authenticator. Encrypted vault, biometric unlock, and clean backup/restore flow.
+  </Card>
+  <Card title="KeePassDX" icon="key" href="https://github.com/Kunzisoft/KeePassDX">
+    Local-first password manager using the KeePass standard. No cloud, no subscription, fully auditable.
+  </Card>
+  <Card title="Bitwarden" icon="vault" href="https://github.com/bitwarden/android">
+    Full-featured password manager with optional self-hosted server. Best choice if you want sync across devices.
+  </Card>
+  <Card title="Mullvad" icon="eye-slash" href="https://github.com/mullvad/mullvadvpn-app">
+    Privacy-first VPN with no-account option, RAM-only servers, and a strong no-logs track record.
+  </Card>
+  <Card title="Cryptomator" icon="file-lock" href="https://github.com/cryptomator/android">
+    Client-side encrypted vaults for cloud storage. Works with Nextcloud, Google Drive, and any WebDAV provider.
+  </Card>
+</Columns>
+
+---
+
+## App categories
+
+<AccordionGroup>
+
+  <Accordion title="VPN" icon="network-wired">
+    A VPN encrypts your internet traffic and routes it through a server you trust more than your current network. It does **not** make you anonymous by itself — your VPN provider can see your traffic. Choose a provider with a verified no-logs policy, or run your own with WireGuard.
+
+    <Note>
+      VPNs and DNS-based blockers (see Ad Blocker below) both use Android's VPN slot. You can only run one at a time unless the app supports combining both functions — Rethink DNS + Firewall and NetGuard are notable exceptions.
+    </Note>
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [Calyx VPN](https://gitlab.com/CalyxOS/bitmask_android) | [F-Droid](https://f-droid.org/packages/org.calyxinstitute.vpn) | Free VPN operated by the Calyx Institute, a non-profit. US-based. |
+    | [IVPN](https://github.com/ivpn/android-app) | [F-Droid](https://f-droid.org/packages/net.ivpn.client) | Privacy-focused paid VPN with WireGuard and OpenVPN support. |
+    | [Mullvad](https://github.com/mullvad/mullvadvpn-app) | [F-Droid](https://f-droid.org/packages/net.mullvad.mullvadvpn) | No-account option, cash payments accepted, RAM-only servers. |
+    | [Mysterium VPN](https://github.com/mysteriumnetwork/mysterium-vpn-mobile) | [F-Droid](https://f-droid.org/packages/network.mysterium.vpn) | Decentralised peer-to-peer VPN network. |
+    | [NekoBox for Android](https://github.com/MatsuriDayo/NekoBoxForAndroid) | — | Proxy/VPN client supporting multiple protocols including VLESS and Trojan. |
+    | [NymVPN](https://github.com/nymtech/nym-vpn-client) | [F-Droid](https://f-droid.org/packages/net.nymtech.nymvpn) | Routes traffic through a mixnet for strong metadata protection. |
+    | [Orbot](https://github.com/guardianproject/orbot) | — | Tor proxy for Android. Routes app traffic over the Tor network. |
+    | [ProtonVPN](https://github.com/ProtonVPN/android-app) | [F-Droid](https://f-droid.org/packages/ch.protonvpn.android) | Swiss-based VPN from the makers of Proton Mail. Free tier available. |
+    | [Riseup VPN](https://0xacab.org/leap/bitmask_android) | [F-Droid](https://f-droid.org/packages/se.leap.riseupvpn) | Free VPN run by the Riseup collective. No account required. |
+    | [Tailscale](https://github.com/tailscale/tailscale-android) | [F-Droid](https://f-droid.org/packages/com.tailscale.ipn) | Mesh VPN built on WireGuard. Best for connecting your own devices. |
+    | [UpVPN](https://github.com/upvpn/upvpn-app) | [F-Droid](https://f-droid.org/packages/app.upvpn.upvpn) | Serverless, on-demand VPN. Pay only for what you use. |
+    | [WG Tunnel](https://github.com/wgtunnel/wgtunnel) | [IzzyOnDroid](https://apt.izzysoft.de/packages/com.zaneschepke.wireguardautotunnel) | WireGuard client with auto-tunnel rules based on network conditions. |
+    | [WireGuard](https://git.zx2c4.com/wireguard-android) | — | The official WireGuard app. Fast, minimal, and cryptographically modern. |
+  </Accordion>
+
+  <Accordion title="Firewall" icon="fire">
+    A firewall lets you control which apps can make network connections and to what destinations. On Android, most firewalls operate through the local VPN API (no root needed) to intercept and selectively block traffic.
+
+    <Note>
+      AFWall+ is the only option here that requires root access, but it operates at the `iptables` level, which is more reliable than VPN-based approaches and cannot be bypassed by apps that detect the VPN API.
+    </Note>
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [AFWall+](https://github.com/ukanth/afwall) | [F-Droid](https://f-droid.org/packages/dev.ukanth.ufirewall) | `iptables`-based firewall. Requires root. Granular control per app and network type. |
+    | [De1984](https://github.com/dorumrr/de1984) | [F-Droid](https://f-droid.org/packages/io.github.dorumrr.de1984) | Blocks connections to known surveillance and data-broker endpoints. |
+    | [Karma Firewall](https://github.com/nightflame2/karma-firewall) | [F-Droid](https://f-droid.org/packages/net.stargw.fok) | Lightweight no-root firewall with per-app blocking. |
+    | [NetGuard](https://github.com/M66B/NetGuard) | [F-Droid](https://f-droid.org/packages/eu.faircode.netguard) · [IzzyOnDroid](https://apt.izzysoft.de/packages/eu.faircode.netguard) | No-root, per-app firewall. Supports domain-based blocking via hosts files. |
+    | [Rethink DNS + Firewall](https://github.com/celzero/rethink-app) | [F-Droid](https://f-droid.org/packages/com.celzero.bravedns) | Combines DNS-over-HTTPS, ad/tracker blocking, and a per-app firewall in one app. |
+  </Accordion>
+
+  <Accordion title="Ad blocker" icon="ban">
+    Ad and tracker blockers on Android work through one of two mechanisms: modifying the system `hosts` file (requires root, or ADB for some devices) to redirect domains to nothing, or creating a local VPN that intercepts DNS queries. Both approaches can block ads system-wide across all apps, not just in browsers.
+
+    <Note>
+      DNS-based blockers use Android's VPN slot, so they cannot run simultaneously with a VPN unless the app supports an integrated mode. AdAway's hosts-file method avoids this conflict entirely if you have root access.
+    </Note>
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [AdAway](https://github.com/AdAway/AdAway) | [F-Droid](https://f-droid.org/packages/org.adaway) | Hosts-file-based blocking. Root gives the best performance; a local VPN mode is available without root. |
+    | [Blokada](https://github.com/blokadaorg/blokada) | — | VPN-based ad and tracker blocker. Broad blocklist support. |
+    | [DNSNet](https://github.com/t895/DNSNet) | [F-Droid](https://f-droid.org/packages/dev.clombardo.dnsnet) | DNS-based blocker with custom blocklist support and a clean Material You UI. |
+    | [personalDNSfilter](https://github.com/IngoZenz/personaldnsfilter) | [F-Droid](https://f-droid.org/packages/dnsfilter.android) | Local DNS proxy that filters based on configurable blocklists. |
+    | [TrackerControl](https://github.com/TrackerControl/tracker-control-android) | [F-Droid](https://f-droid.org/packages/net.kollnig.missioncontrol.fdroid) · [IzzyOnDroid](https://apt.izzysoft.de/packages/net.kollnig.missioncontrol) | Monitors and blocks trackers in real time. Shows you exactly which companies each app phones home to. |
+  </Accordion>
+
+  <Accordion title="Password & authentication" icon="key">
+    This category covers two distinct needs: storing passwords securely (password managers) and generating time-based one-time passwords for two-factor authentication (authenticator apps). Using both together is strongly recommended for any account you care about.
+
+    <Note>
+      TOTP codes (the six-digit codes from authenticator apps) are more secure than SMS-based 2FA, which is vulnerable to SIM-swapping attacks. For highest security, use a hardware key such as a YubiKey where supported.
+    </Note>
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [Aegis](https://getaegis.app/) | [F-Droid](https://f-droid.org/packages/com.beemdevelopment.aegis) · [IzzyOnDroid](https://apt.izzysoft.de/packages/com.beemdevelopment.aegis) | Encrypted TOTP/HOTP authenticator. Supports biometric unlock, backup export, and icon packs. |
+    | [AuthenticatorPro](https://github.com/jamie-mh/AuthenticatorPro) | [IzzyOnDroid](https://apt.izzysoft.de/packages/com.stratumauth.app) | Feature-rich 2FA authenticator with WearOS support and encrypted backups. |
+    | [AuthPass](https://github.com/authpass/authpass) | [F-Droid](https://f-droid.org/packages/design.codeux.authpass.fdroid) | KeePass-compatible password manager with a polished cross-platform UI. |
+    | [Bitwarden](https://github.com/bitwarden/android) | — | Open-source password manager with self-hosted server option (Vaultwarden). |
+    | [Ente Auth](https://github.com/ente-io/ente) | [F-Droid](https://f-droid.org/packages/io.ente.auth) | End-to-end encrypted TOTP authenticator with cross-device sync via Ente servers. |
+    | [FreeOTP+](https://github.com/helloworld1/FreeOTPPlus) | [F-Droid](https://f-droid.org/packages/org.liberty.android.freeotpplus) | Simple, lightweight TOTP/HOTP authenticator. Fork of Red Hat's FreeOTP. |
+    | [Is Your Password Secure?](https://github.com/StellarSand/IYPS) | [F-Droid](https://f-droid.org/packages/com.iyps) · [IzzyOnDroid](https://apt.izzysoft.de/packages/com.iyps) | Checks password strength locally using the zxcvbn algorithm. No internet required. |
+    | [KeePassDX](https://github.com/Kunzisoft/KeePassDX) | [F-Droid](https://f-droid.org/packages/com.kunzisoft.keepass.libre) · [IzzyOnDroid](https://apt.izzysoft.de/packages/com.kunzisoft.keepass.libre) | Local KeePass database manager. Supports KDBX 3.1/4.0, autofill, and TOTP. |
+    | [Keyoxide](https://codeberg.org/keyoxide/keyoxide-flutter) | [F-Droid](https://f-droid.org/packages/org.keyoxide.keyoxide) | Decentralised identity verification using OpenPGP and online account proofs. |
+    | [Mauth](https://github.com/X1nto/Mauth) | [F-Droid](https://f-droid.org/packages/com.xinto.mauth) | Material You TOTP/HOTP authenticator with an encrypted local database. |
+    | [OpenKeychain](https://github.com/open-keychain/open-keychain) | [F-Droid](https://f-droid.org/packages/org.sufficientlysecure.keychain) | OpenPGP key management for Android. Integrates with email clients for encrypted mail. |
+    | [Password Monitor](https://github.com/StellarSand/Password-Monitor) | [F-Droid](https://f-droid.org/packages/com.password.monitor) | Checks whether your passwords have appeared in known data breaches via Have I Been Pwned. |
+    | [ProtonPass](https://github.com/protonpass/android-pass) | [F-Droid](https://f-droid.org/packages/proton.android.pass.fdroid) | End-to-end encrypted password manager from Proton. Free tier available. |
+    | [Vault](https://github.com/arsvechkarev/Vault) | [F-Droid](https://f-droid.org/packages/com.arsvechkarev.vault) | Minimalist local password manager with AES-256 encryption. |
+  </Accordion>
+
+  <Accordion title="File encryption" icon="file-shield">
+    File encryption tools protect your data at rest — useful for files stored in the cloud, on a shared device, or on a device that might be lost or seized. The apps below use transparent virtual filesystems or encrypted containers so you can work with files normally through your regular file browser.
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [Cryptomator](https://github.com/cryptomator/android) | [F-Droid](https://f-droid.org/packages/org.cryptomator.lite) | Creates AES-256 encrypted vaults inside any cloud or local storage folder. Files are encrypted client-side before leaving your device. |
+    | [DroidFS](https://forge.chapril.org/hardcoresushi/DroidFS) | [F-Droid](https://f-droid.org/packages/sushi.hardcore.droidfs) | Android client for gocryptfs and CryFS encrypted filesystems. Includes a built-in photo viewer and text editor. |
+    | [Koofr Vault](https://github.com/koofr/vault) | [F-Droid](https://f-droid.org/packages/net.koofr.vault) | End-to-end encrypted vault by the Koofr cloud storage team. Compatible with the open Rclone crypt format. |
+  </Accordion>
+
+  <Accordion title="Privacy & security utilities" icon="magnifying-glass-chart">
+    This category covers tools that audit what your device and installed apps are doing — from scanning for AirTag stalking hardware to analysing the trackers embedded in other apps.
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [AirGuard](https://github.com/seemoo-lab/AirGuard) | [F-Droid](https://f-droid.org/packages/de.seemoo.at_tracking_detection) | Scans for Apple AirTags and other Bluetooth tracking devices that may have been placed on you or your belongings without consent. Developed by the SEEMOO Lab at TU Darmstadt. |
+    | [Exodus](https://github.com/Exodus-Privacy/exodus-android-app) | [F-Droid](https://f-droid.org/packages/org.eu.exodus_privacy.exodusprivacy) | Shows you which trackers and permissions each installed app uses, powered by the Exodus Privacy database. |
+    | [PilferShush Jammer](https://github.com/kaputnikGo/PilferShushJammer) | [F-Droid](https://f-droid.org/packages/cityfreqs.com.pilfershushjammer) | Jams ultrasonic cross-device tracking (uXDT) — a technique some apps use to track you by emitting inaudible tones. |
+    | [Safe Space](https://github.com/aashishksahu/SafeSpace) | [F-Droid](https://f-droid.org/packages/org.privacymatters.safespace) | A private, locked space on your device to store sensitive files and photos away from other apps. |
+    | [Valv](https://github.com/Arctosoft/Valv-Android) | [F-Droid](https://f-droid.org/packages/se.arctosoft.vault) · [IzzyOnDroid](https://apt.izzysoft.de/packages/se.arctosoft.vault) | Encrypted gallery for images and videos. Files are stored in an AES-256 encrypted vault, invisible to other apps and the system gallery. |
+  </Accordion>
+
+  <Accordion title="Sandboxing" icon="box">
+    Android's work profile feature lets you create an isolated environment where apps have no visibility into your personal profile (contacts, photos, accounts, and vice versa). Sandboxing apps use this API to give you a second, isolated profile without requiring a managed device or an MDM server.
+
+    <Note>
+      Sandboxing does not prevent an app inside the work profile from accessing the internet or behaving maliciously within its own sandbox. It isolates apps from your personal data, not from the network. Pair it with a firewall for stronger protection.
+    </Note>
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [Insular](https://gitlab.com/secure-system/Insular) | [F-Droid](https://f-droid.org/packages/com.oasisfeng.island.fdroid) | Creates a work profile where you can install and isolate apps. Freeze apps in the background to block background activity. Fork of Island. |
+    | [Shelter](https://cgit.typeblog.net/Shelter) | [F-Droid](https://f-droid.org/packages/net.typeblog.shelter) | Uses the work profile API to sandbox apps. Supports cloning apps between profiles and file shuttling. |
+  </Accordion>
+
+  <Accordion title="URL manipulation" icon="link-slash">
+    Links shared across the web often contain tracking parameters (e.g., `utm_source`, `fbclid`) that identify you and your source of traffic. Some links also redirect through privacy-hostile frontends or shorten URLs to obscure their destination. These tools intercept, clean, or redirect URLs before you open them.
+
+    | App | Install | Description |
+    |-----|---------|-------------|
+    | [Leon](https://github.com/svenjacobs/leon) | [F-Droid](https://f-droid.org/packages/com.svenjacobs.app.leon) · [IzzyOnDroid](https://apt.izzysoft.de/packages/com.svenjacobs.app.leon) | Strips tracking parameters from URLs before sharing or opening them. |
+    | [LinkSheet](https://github.com/LinkSheet/LinkSheet) | [IzzyOnDroid](https://apt.izzysoft.de/packages/fe.linksheet) | Restores the app chooser for links on Android 12+, giving you back control over which browser or app opens each URL. |
+    | [Tarnhelm](https://github.com/lz233/Tarnhelm) | [F-Droid](https://f-droid.org/packages/cn.ac.lz233.tarnhelm) | Cleans tracking parameters from shared URLs. Rule-based and extensible. |
+    | [Untracker](https://github.com/zhanghai/Untracker) | [F-Droid](https://f-droid.org/packages/me.zhanghai.android.untracker) | Removes tracking elements from URLs when you share them from any app. |
+    | [UntrackMe](https://framagit.org/tom79/nitterizeme) | [F-Droid](https://f-droid.org/packages/app.fedilab.nitterizeme) | Redirects links from Twitter, YouTube, Instagram, and others to privacy-respecting frontends such as Nitter and Invidious. |
+    | [URLCheck](https://github.com/TrianguloY/UrlChecker) | [F-Droid](https://f-droid.org/packages/com.trianguloy.urlchecker) · [IzzyOnDroid](https://apt.izzysoft.de/packages/com.trianguloy.urlchecker) | Intercepts every URL before it opens and lets you inspect, modify, or redirect it. Highly configurable with a modular plugin system. |
+  </Accordion>
+
+</AccordionGroup>
+
+---
+
+## Getting apps
+
+All apps listed here can be obtained without a Google account:
+
+- **[F-Droid](https://f-droid.org)** — the primary FOSS app repository. Apps are built reproducibly from source by the F-Droid team.
+- **[IzzyOnDroid](https://apt.izzysoft.de/fdroid/)** — an F-Droid-compatible repository maintained by IzzySoft that hosts apps using developer-provided builds.
+- **[Obtainium](https://github.com/ImranR98/Obtainium)** — fetches APKs directly from GitHub, GitLab, and other upstream sources, keeping you on the latest release without waiting for repository indexing.
+
+<Note>
+  Apps without an F-Droid or IzzyOnDroid badge (such as Blokada, NekoBox, Orbot, and WireGuard) can be obtained directly from the project's GitHub releases page or their official website.
+</Note>

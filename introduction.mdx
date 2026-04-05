@@ -1,0 +1,102 @@
+---
+title: "Introduction"
+description: "What Android FOSS is, why it matters, and how to use this guide."
+---
+
+Android FOSS is a community-maintained directory of **Free and Open Source Software** for Android, built on a single principle: your phone should work for you, not against you.
+
+Every app in this list is free of charge, respects your privacy, ships no ads or spyware, and includes no proprietary elements. The source code for every app is publicly available — you can inspect it, modify it, or contribute to it.
+
+<Warning>
+  **Free and Open-Source Android is under threat.** Google is moving to turn Android into a locked-down platform that restricts your essential freedom to install apps of your choice. Make your voice heard at [keepandroidopen.org](https://keepandroidopen.org).
+</Warning>
+
+## What is FOSS?
+
+FOSS stands for **Free and Open Source Software**. "Free" here refers to freedom, not price — though FOSS apps are typically free of charge as well.
+
+<Columns cols={2}>
+  <Card title="Free as in freedom" icon="unlock">
+    You have the right to run, study, share, and modify the software. No one can take those rights away.
+  </Card>
+  <Card title="Open source" icon="code">
+    The source code is publicly available. Anyone can audit what an app actually does — including whether it tracks you.
+  </Card>
+</Columns>
+
+For Android users, this matters because the dominant app distribution model — Google Play — bundles proprietary software, tracks installs, requires a Google account, and gives Google final say over what you can install. FOSS alternatives bypass that entirely.
+
+## Why this list is different from the Play Store
+
+The Play Store lists hundreds of thousands of apps, most of which:
+
+- Contain advertising SDKs that track your behavior across apps and websites
+- Require accounts to function, collecting personal data in the process
+- Include proprietary analytics libraries whose behavior you cannot inspect
+- Are abandoned but remain listed without warning
+
+This guide lists only apps that meet strict criteria. The list is maintained by the community, not a corporation with commercial interests.
+
+## Criteria for inclusion
+
+Every app listed in this directory must meet all of the following criteria, drawn directly from the [CONTRIBUTING.md](https://github.com/offa/android-foss/blob/master/CONTRIBUTING.md):
+
+<AccordionGroup>
+  <Accordion title="Licensed as Free and Open Source Software" icon="scale-balanced">
+    The app must be released under a recognized FOSS license — such as the GNU General Public License (GPL), MIT, Apache 2.0, or equivalent. Proprietary licenses, source-available licenses, and "open core" models do not qualify.
+  </Accordion>
+  <Accordion title="Source code available" icon="code-branch">
+    The full source code must be publicly accessible — typically on GitHub, GitLab, Codeberg, or a similar platform. Promises of future publication do not count.
+  </Accordion>
+  <Accordion title="Respects privacy — no ads, no spyware" icon="shield">
+    The app must not contain advertising SDKs, telemetry, analytics trackers, or any software that exfiltrates user data. F-Droid's [Anti-Features](https://f-droid.org/docs/Anti-Features/) guidance is used as a reference.
+  </Accordion>
+  <Accordion title="No proprietary elements" icon="lock-open">
+    The app must be entirely free software, including all bundled libraries and dependencies. Apps that wrap a FOSS frontend around a proprietary backend are excluded.
+  </Accordion>
+  <Accordion title="Stable and usable" icon="check-circle">
+    The app must be functional for its intended purpose. Pre-alpha or proof-of-concept projects that are not yet reliable for everyday use are not listed.
+  </Accordion>
+  <Accordion title="Actively developed, maintained, or supported" icon="rotate">
+    The project must show signs of ongoing maintenance. Abandoned projects — even if they still work — are excluded, since security vulnerabilities and compatibility issues accumulate over time.
+  </Accordion>
+  <Accordion title="Documentation available" icon="book">
+    A project website, README, or equivalent documentation must exist. Users should be able to learn how to use the app without reading the source code.
+  </Accordion>
+  <Accordion title="Free of charge" icon="circle-dollar-to-slot">
+    The app must be available at no cost. Paid apps, freemium models, and apps with mandatory subscriptions are not included.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  F-Droid publishes a comprehensive guide to [Anti-Features](https://f-droid.org/docs/Anti-Features/) — flags like `Tracking`, `Ads`, and `NonFreeNet` — which informs how apps are evaluated for this list.
+</Note>
+
+## How to use this guide
+
+This directory is organized by category. You can browse apps by the type of task you want to accomplish, or start with the foundations and work outward.
+
+<Steps>
+  <Step title="Set up an open app store">
+    Before installing any apps, you need a way to get them that doesn't require Google Play. The [App Stores](/app-stores) page covers F-Droid, Aurora Store, Obtainium, and other options.
+  </Step>
+  <Step title="Replace your highest-risk apps first">
+    Your browser, keyboard, messaging app, and launcher have the most access to your data. Start by replacing these with FOSS alternatives from the relevant category pages.
+  </Step>
+  <Step title="Browse by category">
+    Each category page lists apps with direct links to their F-Droid and IzzyOnDroid pages. Apps are sorted alphabetically within each category.
+  </Step>
+  <Step title="Go deeper">
+    The Advanced section covers rooting, custom recovery, OTA updates on rooted devices, and alternative Android distributions for users who want full control of their device.
+  </Step>
+</Steps>
+
+<Tip>
+  Not sure where to start? Head to [App Stores](/app-stores) first — you need a FOSS-friendly installer before you can install anything else.
+</Tip>
+
+## The mission: freedom and privacy
+
+The Android FOSS project exists because software freedom and personal privacy are not at odds with a functional smartphone. You can have a capable, well-maintained, feature-rich Android device without giving your data to advertisers, without depending on a proprietary ecosystem, and without sacrificing usability.
+
+Every app in this list represents a community of people who chose to build something and share it freely. Using FOSS apps supports that community and helps ensure these alternatives continue to exist.

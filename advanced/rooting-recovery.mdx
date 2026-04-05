@@ -1,0 +1,109 @@
+---
+title: 'Rooting and recovery'
+description: 'Overview of Android rooting tools and custom recovery projects, with guidance on risks and the general rooting process.'
+keywords: ['rooting', 'recovery', 'Magisk', 'KernelSU', 'APatch', 'TWRP', 'OrangeFox', 'custom recovery']
+---
+
+Rooting gives you privileged (root) access to the Android operating system, allowing you to run system-level software, remove pre-installed apps, apply deep system customisations, and install custom recoveries. Custom recoveries replace the stock recovery partition and enable advanced operations such as full system backups, manual OTA installation, and flashing custom ROMs.
+
+<Warning>
+  Rooting and flashing custom recoveries can **permanently damage your device**, void your warranty, and leave it in an unbootable state ("bricked"). Always back up all important data before proceeding. Proceed entirely at your own risk.
+
+  Additional risks to consider:
+
+  - Some apps (banking, payment, DRM-protected content) detect root and refuse to run.
+  - OTA updates from your manufacturer may no longer apply cleanly.
+  - Unlocking the bootloader typically performs a factory reset, erasing all data.
+  - On some devices, bootloader unlocking is irreversible.
+</Warning>
+
+## General rooting process
+
+The exact steps vary by device and manufacturer, but the high-level flow is consistent across most Android devices.
+
+<Steps>
+  <Step title="Unlock the bootloader">
+    Enable Developer Options on your device (tap Build Number seven times in Settings › About Phone), then enable OEM unlocking. Connect the device via USB and use `fastboot oem unlock` or the manufacturer's equivalent command. This will factory-reset the device.
+  </Step>
+  <Step title="Flash a custom recovery (optional but recommended)">
+    Download the custom recovery image for your exact device model. Boot into fastboot mode and flash it:
+
+    ```sh
+    fastboot flash recovery recovery.img
+    ```
+  </Step>
+  <Step title="Boot into recovery">
+    Use the hardware button combination for your device (commonly Power + Volume Down) to boot into your newly flashed recovery.
+  </Step>
+  <Step title="Install a root solution">
+    From the recovery menu, flash the root package (e.g. Magisk ZIP), or patch your `boot.img` using the Magisk app and flash the patched image via fastboot.
+  </Step>
+  <Step title="Verify root access">
+    Reboot into the system and confirm root is active using the root manager app. Disable USB Debugging if it is no longer needed.
+  </Step>
+</Steps>
+
+## Root solutions
+
+<Columns cols={2}>
+  <Card
+    title="APatch"
+    icon="shield"
+    href="https://github.com/bmax121/APatch"
+  >
+    A kernel-based root solution for Android. Patches the Android kernel directly to provide root access without modifying the boot image in the traditional sense.
+
+    Available on [IzzyOnDroid](https://apt.izzysoft.de/packages/me.bmax.apatch).
+  </Card>
+  <Card
+    title="KernelSU"
+    icon="shield"
+    href="https://kernelsu.org"
+  >
+    A kernel-based root solution that integrates root management directly into the Linux kernel. Offers a module system similar to Magisk.
+
+    Available on [IzzyOnDroid](https://apt.izzysoft.de/packages/me.weishu.kernelsu).
+  </Card>
+  <Card
+    title="Magisk"
+    icon="shield-check"
+    href="https://github.com/topjohnwu/Magisk"
+  >
+    The most widely used Android root solution. Performs systemless rooting by patching the boot image, preserving the system partition. Supports a rich ecosystem of modules and includes MagiskHide for root concealment.
+
+    Available on [F-Droid](https://f-droid.org/packages/com.topjohnwu.magisk) and [IzzyOnDroid](https://apt.izzysoft.de/packages/com.topjohnwu.magisk).
+  </Card>
+</Columns>
+
+## Custom recoveries
+
+<Columns cols={2}>
+  <Card
+    title="OrangeFox Recovery"
+    icon="rotate-ccw"
+    href="https://orangefox.download"
+  >
+    A feature-rich custom recovery based on TWRP with an updated Material Design interface, built-in OTA support, and additional device-specific tweaks.
+  </Card>
+  <Card
+    title="Pitch Black Recovery Project"
+    icon="rotate-ccw"
+    href="https://pitchblackrecovery.com"
+  >
+    A dark-themed custom recovery focused on a minimal, clean interface and broad device support.
+  </Card>
+  <Card
+    title="SKYHAWK Recovery Project"
+    icon="rotate-ccw"
+    href="https://skyhawkrecovery.github.io"
+  >
+    A custom recovery built on TWRP with additional customisation options and an updated UI.
+  </Card>
+  <Card
+    title="TWRP"
+    icon="rotate-ccw"
+    href="https://twrp.me"
+  >
+    Team Win Recovery Project — the original and most widely supported custom recovery for Android. Provides a touchscreen interface for flashing ZIPs, making NANDroid backups, mounting partitions, and running ADB commands from recovery.
+  </Card>
+</Columns>

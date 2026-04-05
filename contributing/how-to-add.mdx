@@ -1,0 +1,71 @@
+---
+title: 'How to add an app'
+description: 'Step-by-step guide for contributing a new app to the Android FOSS list.'
+keywords: ['android', 'foss', 'contribute', 'add app', 'pull request', 'f-droid', 'izzyndroid']
+---
+
+Follow these steps to contribute a new app to the Android FOSS list.
+
+<Tip>
+  The Android FOSS repository is hosted on GitHub at [offa/android-foss](https://github.com/offa/android-foss). You will need a GitHub account to submit a pull request.
+</Tip>
+
+<Steps>
+  <Step title="Verify the app meets all criteria">
+    Check that the app satisfies every requirement listed on the [inclusion criteria](/contributing/criteria) page: FOSS license, public source code, no ads or spyware, no proprietary elements, stable, actively maintained, documented, and free of charge.
+  </Step>
+
+  <Step title="Check for F-Droid Anti-Features">
+    Look up the app on [F-Droid](https://f-droid.org/) and review any Anti-Features flags. Apps marked with *NonFreeComp* on IzzyOnDroid are not eligible for an IzzyOnDroid link.
+
+    <Note>
+      Refer to the [F-Droid Anti-Features documentation](https://f-droid.org/docs/Anti-Features/) for a full description of each flag and what it means.
+    </Note>
+  </Step>
+
+  <Step title="Find the correct store links">
+    Collect the links you need before editing the file:
+
+    - **Project page** — the source repository (GitHub, GitLab, Codeberg, etc.)
+    - **F-Droid** — `https://f-droid.org/packages/<App ID>` (if available)
+    - **IzzyOnDroid** — `https://apt.izzysoft.de/packages/<App ID>` (if available and not marked *NonFreeComp*)
+
+    When both F-Droid and IzzyOnDroid are available, always place F-Droid first.
+  </Step>
+
+  <Step title="Format the entry correctly">
+    Use the appropriate format below based on which store links are available.
+
+    <CodeGroup>
+
+    ```markdown Project page only
+    * [**Example Project**](https://github.com/example/proj)
+    ```
+
+    ```markdown F-Droid only
+    * [**Example Project**](https://github.com/example/proj) <sup>**[[F-Droid](https://f-droid.org/packages/ex.ample.proj)]**</sup>
+    ```
+
+    ```markdown IzzyOnDroid only
+    * [**Example Project**](https://github.com/example/proj) <sup>**[[IzzyOnDroid](https://apt.izzysoft.de/packages/ex.ample.proj)]**</sup>
+    ```
+
+    ```markdown F-Droid and IzzyOnDroid
+    * [**Example Project**](https://github.com/example/proj) <sup>**[[F-Droid](https://f-droid.org/packages/ex.ample.proj)] [[IzzyOnDroid](https://apt.izzysoft.de/packages/ex.ample.proj)]**</sup>
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Add the entry in alphabetical order">
+    Find the correct category section in `README.md` and insert the entry in alphabetical order within that section. Entries are sorted by the display name of the app.
+  </Step>
+
+  <Step title="Submit a pull request">
+    Commit your change and open a pull request against the `master` branch of [offa/android-foss](https://github.com/offa/android-foss) on GitHub. Describe the app you are adding and confirm it meets all inclusion criteria.
+
+    <Warning>
+      Do not submit links to third-party F-Droid repositories or the Google Play Store.
+    </Warning>
+  </Step>
+</Steps>

@@ -1,0 +1,80 @@
+{
+  "projectType": "general",
+  "projectName": "Android FOSS",
+  "projectDescription": "A curated list of Free and Open Source Software for Android that respects user freedom and privacy.",
+  "theme": "almond",
+  "primaryColor": "#3DAA62",
+  "lightColor": "#E8F5ED",
+  "darkColor": "#1B5E35",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "app-stores"
+            ]
+          },
+          {
+            "group": "Apps",
+            "pages": [
+              "apps/productivity",
+              "apps/communication",
+              "apps/media",
+              "apps/privacy-security",
+              "apps/system-tools",
+              "apps/lifestyle"
+            ]
+          },
+          {
+            "group": "Games",
+            "pages": [
+              "games/overview"
+            ]
+          },
+          {
+            "group": "Advanced & Resources",
+            "pages": [
+              "advanced/rooting-recovery",
+              "advanced/ota-update-rooted",
+              "advanced/open-android-projects",
+              "advanced/tools",
+              "advanced/getting-more"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Contribute",
+            "pages": [
+              "contributing/criteria",
+              "contributing/how-to-add"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Curated list of 500+ FOSS Android apps across 70+ categories",
+    "Privacy-focused — only apps with no ads, no spyware, and no proprietary elements",
+    "F-Droid and IzzyOnDroid installation links for each app",
+    "Covers apps, games, rooting tools, and developer utilities",
+    "Community-maintained with strict contribution criteria",
+    "GPL-3.0 licensed resource promoting open Android ecosystem"
+  ],
+  "publicApiSurface": [
+    "App Store alternatives (F-Droid, Aurora Store, Obtainium)",
+    "70+ app categories from Ad Blockers to Weather",
+    "Games categories: Board, Card, Educational, Emulator, Puzzle, Strategy",
+    "Rooting & Recovery tools (Magisk, TWRP, KernelSU)",
+    "Developer tools (APKTool, Shizuku, APKLab)",
+    "Open Android Projects list (GrapheneOS, LineageOS, etc.)"
+  ]
+}
